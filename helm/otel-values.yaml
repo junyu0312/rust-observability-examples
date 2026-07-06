@@ -1,0 +1,29 @@
+image:
+  repository: "otel/opentelemetry-collector-contrib"
+mode: "deployment"
+config:
+  exporters:
+    otlphttp:
+      endpoint: "http://loki:3100/otlp/"
+    otlp:
+      endpoint: "http://tempo:4317"
+      tls:
+        insecure: true
+    prometheus:
+      endpoint: "0.0.0.0:8889"
+  service:
+    pipelines:
+      logs:
+        receivers: [otlp]
+        exporters: [otlphttp]
+      traces:
+        receivers: [otlp]
+        exporters: [otlp]
+      metrics:
+        receivers: [otlp]
+        exporters: [prometheus]
+ports:
+  metrics:
+    enabled: true
+    containerPort: 8889
+    servicePort: 8889

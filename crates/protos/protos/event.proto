@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package event;
+
+message InputEvent {
+  int64 account_id = 1;
+}

@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package rpc;
+
+message GetAccountByIdRequest {
+  int64 id = 1;
+}
+
+message GetAccountByIdResponse {
+  string name = 1;
+}
+
+service AccountService {
+  rpc GetAccountById (GetAccountByIdRequest) returns (GetAccountByIdResponse);
+}
