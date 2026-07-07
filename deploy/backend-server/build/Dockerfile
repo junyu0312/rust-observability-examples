@@ -9,7 +9,7 @@ RUN rustup toolchain install nightly-2025-10-12 && \
 
 FROM chef AS planner
 COPY . .
-RUN cd server && cargo chef prepare --recipe-path recipe.json
+RUN cd backend-server && cargo chef prepare --recipe-path recipe.json
 
 
 FROM chef AS builder
@@ -19,11 +19,11 @@ RUN apt-get update && apt-get install -y protobuf-compiler libclang-dev
 COPY common common
 COPY protos protos
 # Copy recipe and cook dependencies
-COPY --from=planner ${IMAGE_WORKING_DIR}/server/recipe.json server/recipe.json
-RUN cd server && cargo chef cook --release --recipe-path recipe.json
+COPY --from=planner ${IMAGE_WORKING_DIR}/backend-server/recipe.json backend-server/recipe.json
+RUN cd backend-server && cargo chef cook --release --recipe-path recipe.json
 # Copy full source and build
-COPY server server
-RUN cd server && cargo build --release --bin server
+COPY backend-server backend-server
+RUN cd backend-server && cargo build --release --bin backend-server
 
 
 FROM debian:bookworm-20250929-slim
@@ -34,7 +34,7 @@ RUN apt-get update && \
 
 WORKDIR ${IMAGE_WORKING_DIR}
 
-COPY --from=builder ${IMAGE_WORKING_DIR}/server/target/release/server .
+COPY --from=builder ${IMAGE_WORKING_DIR}/backend-server/target/release/backend-server .
 
 EXPOSE 50051
-CMD ["./server"]
+CMD ["./backend-server"]

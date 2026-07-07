@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: client
+  name: backend-server
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: client
+      app: backend-server
   template:
     metadata:
       labels:
-        app: client
+        app: backend-server
     spec:
       terminationGracePeriodSeconds: 300
       containers:
-        - name: client
-          image: client
+        - name: backend-server
+          image: backend-server
           imagePullPolicy: Never
           ports:
             - containerPort: 50051
@@ -28,10 +28,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: client
+  name: backend-server
 spec:
   selector:
-    app: client
+    app: backend-server
   ports:
     - protocol: TCP
       port: 50051

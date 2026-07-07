@@ -1,6 +1,17 @@
 image:
   repository: "otel/opentelemetry-collector-contrib"
 mode: "deployment"
+extraEnvs:
+  - name: ALIBABA_ACCESS_KEY_ID
+    valueFrom:
+      secretKeyRef:
+        name: alibaba-log-secret
+        key: access_key_id
+  - name: ALIBABA_ACCESS_KEY_SECRET
+    valueFrom:
+      secretKeyRef:
+        name: alibaba-log-secret
+        key: access_key_secret
 config:
   exporters:
     otlphttp:
@@ -11,11 +22,17 @@ config:
         insecure: true
     prometheus:
       endpoint: "0.0.0.0:8889"
+    alibabacloud_logservice/logs:
+      endpoint: "cn-hangzhou.log.aliyuncs.com"
+      project: "rust-observability-examples"
+      logstore: "rust-observability-examples"
+      access_key_id: ${ALIBABA_ACCESS_KEY_ID}
+      access_key_secret: ${ALIBABA_ACCESS_KEY_SECRET}
   service:
     pipelines:
       logs:
         receivers: [otlp]
-        exporters: [otlphttp]
+        exporters: [otlphttp, alibabacloud_logservice/logs]
       traces:
         receivers: [otlp]
         exporters: [otlp]

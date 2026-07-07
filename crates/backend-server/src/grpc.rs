@@ -1,5 +1,10 @@
-use protos::rpc::{account_service_server::AccountService, *};
-use tonic::{Request, Response, Status, async_trait};
+use protos::rpc::account_service_server::AccountService;
+use protos::rpc::*;
+use tonic::Request;
+use tonic::Response;
+use tonic::Status;
+use tonic::async_trait;
+use tracing::info;
 use tracing::instrument;
 
 pub struct AccountGrpcServer;
@@ -11,10 +16,12 @@ impl AccountService for AccountGrpcServer {
         &self,
         request: Request<GetAccountByIdRequest>,
     ) -> Result<Response<GetAccountByIdResponse>, Status> {
-        let id = request.into_inner().id;
+        let account_id = request.into_inner().id;
+
+        info!(account_id, "receive account request");
 
         Ok(Response::new(GetAccountByIdResponse {
-            name: format!("account-{}", id),
+            name: format!("account-{}", account_id),
         }))
     }
 }

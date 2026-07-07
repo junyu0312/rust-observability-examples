@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: server
+  name: gateway-server
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: server
+      app: gateway-server
   template:
     metadata:
       labels:
-        app: server
+        app: gateway-server
     spec:
       terminationGracePeriodSeconds: 300
       containers:
-        - name: server
-          image: server
+        - name: gateway-server
+          image: gateway-server
           imagePullPolicy: Never
           ports:
             - containerPort: 50051
@@ -28,10 +28,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: server
+  name: gateway-server
 spec:
   selector:
-    app: server
+    app: gateway-server
   ports:
     - protocol: TCP
       port: 50051

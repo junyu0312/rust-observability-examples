@@ -10,10 +10,7 @@ pub mod grpc;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let _otel = init_monitoring(
-        "http://opentelemetry-collector:4317",
-        "server".to_string(),
-    )?;
+    let _otel = init_monitoring("http://opentelemetry-collector:4317", "backend-server".to_string())?;
 
     let addr = "0.0.0.0:50051".parse()?;
 
